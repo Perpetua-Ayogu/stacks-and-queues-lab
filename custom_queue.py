@@ -1,30 +1,32 @@
 import random
 
+
 class Queue:
     def __init__(self):
         self.items = []
 
     def enqueue(self, item):
-        # TODO: Add an item to the end of the queue
-        pass
+        self.items.append(item)
 
     def dequeue(self):
-        # TODO: Remove and return the item from the front of the queue
-        pass
+        return None if self.is_empty() else self.items.pop(0)
 
     def peek(self):
-        # TODO: Return the item at the front of the queue without removing it
-        pass
+        return None if self.is_empty() else self.items[0]
 
     def is_empty(self):
-        # TODO: Return True if the queue is empty
-        pass
+        return not self.items
 
     def select_and_announce_winner(self):
-        """
-        Randomly selects a winner from the queue.
-        Dequeues all items up to and including the winner.
-        Returns the name of the winning customer.
-        """
-        # TODO: Implement winner selection and dequeue process
-        pass
+        """Announce a random winner and remove entries through that position."""
+        if self.is_empty():
+            print("No customers in the queue. No winner can be selected.")
+            return None
+
+        winner_index = random.randrange(len(self.items))
+        winner = self.items[winner_index]
+        print(f"Raffle winner: {winner}")
+        for _ in range(winner_index + 1):
+            print(f"Dequeued: {self.dequeue()}")
+        print(f"Customers remaining: {len(self.items)}")
+        return winner
